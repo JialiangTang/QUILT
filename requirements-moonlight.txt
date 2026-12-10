@@ -1,0 +1,7 @@
+torch==2.8.0
+transformers==4.46.2
+accelerate>=1.10
+safetensors>=0.5
+tiktoken==0.9.0
+pyarrow>=19
+huggingface-hub>=0.36

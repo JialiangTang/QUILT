@@ -1,0 +1,6 @@
+{
+  "glm_model": "/path/to/GLM-4.7-Flash",
+  "moon_model": "/path/to/Moonlight-16B-A3B-Instruct",
+  "glm_python": "python",
+  "moon_python": "python"
+}

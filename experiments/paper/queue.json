@@ -1,0 +1,1012 @@
+{
+  "jobs": [
+    {
+      "name": "data.questions",
+      "result": "data",
+      "stage": "prepare questions",
+      "command": [
+        "run.py",
+        "questions"
+      ],
+      "after": [],
+      "requires": [],
+      "produces": [
+        "data/ceval.json",
+        "data/mmlu.json"
+      ]
+    },
+    {
+      "name": "glm.calibration",
+      "result": "glm_calibration",
+      "stage": "score and mean calibration",
+      "command": [
+        "recover.py",
+        "calibrate",
+        "--model",
+        "glm"
+      ],
+      "after": [],
+      "requires": [
+        "data/c4_manifest.json"
+      ],
+      "produces": [
+        "data/glm_calibration.pt"
+      ]
+    },
+    {
+      "name": "glm_original.fit",
+      "result": "glm_original",
+      "stage": "evaluate unpruned model",
+      "command": [
+        "recover.py",
+        "baseline",
+        "--model",
+        "glm"
+      ],
+      "after": [
+        "data.questions"
+      ],
+      "requires": [
+        "data/c4_manifest.json"
+      ],
+      "produces": [
+        "results/glm_original/mmlu.json"
+      ]
+    },
+    {
+      "name": "moon.calibration",
+      "result": "moon_calibration",
+      "stage": "score and mean calibration",
+      "command": [
+        "recover.py",
+        "calibrate",
+        "--model",
+        "moon"
+      ],
+      "after": [],
+      "requires": [
+        "data/c4_manifest.json"
+      ],
+      "produces": [
+        "data/moon_calibration.pt"
+      ]
+    },
+    {
+      "name": "moon_original.fit",
+      "result": "moon_original",
+      "stage": "evaluate unpruned model",
+      "command": [
+        "recover.py",
+        "baseline",
+        "--model",
+        "moon"
+      ],
+      "after": [
+        "data.questions"
+      ],
+      "requires": [
+        "data/c4_manifest.json"
+      ],
+      "produces": [
+        "results/moon_original/mmlu.json"
+      ]
+    },
+    {
+      "name": "glm_k24_man.fit",
+      "result": "glm_k24_man",
+      "stage": "recovery and evaluation",
+      "command": [
+        "recover.py",
+        "fit",
+        "--model",
+        "glm",
+        "--k",
+        "24",
+        "--arm",
+        "man"
+      ],
+      "after": [
+        "data.questions",
+        "glm.calibration"
+      ],
+      "requires": [
+        "data/c4_manifest.json"
+      ],
+      "produces": [
+        "results/glm_k24_man/mmlu.json"
+      ]
+    },
+    {
+      "name": "glm_k24_reap.fit",
+      "result": "glm_k24_reap",
+      "stage": "recovery and evaluation",
+      "command": [
+        "recover.py",
+        "fit",
+        "--model",
+        "glm",
+        "--k",
+        "24",
+        "--arm",
+        "reap"
+      ],
+      "after": [
+        "data.questions",
+        "glm.calibration"
+      ],
+      "requires": [
+        "data/c4_manifest.json"
+      ],
+      "produces": [
+        "results/glm_k24_reap/mmlu.json"
+      ]
+    },
+    {
+      "name": "glm_k24_mean.fit",
+      "result": "glm_k24_mean",
+      "stage": "recovery and evaluation",
+      "command": [
+        "recover.py",
+        "fit",
+        "--model",
+        "glm",
+        "--k",
+        "24",
+        "--arm",
+        "mean"
+      ],
+      "after": [
+        "data.questions",
+        "glm.calibration"
+      ],
+      "requires": [
+        "data/c4_manifest.json"
+      ],
+      "produces": [
+        "results/glm_k24_mean/mmlu.json"
+      ]
+    },
+    {
+      "name": "glm_k24_full.fit",
+      "result": "glm_k24_full",
+      "stage": "recovery and evaluation",
+      "command": [
+        "recover.py",
+        "fit",
+        "--model",
+        "glm",
+        "--k",
+        "24",
+        "--arm",
+        "full"
+      ],
+      "after": [
+        "data.questions",
+        "glm.calibration"
+      ],
+      "requires": [
+        "data/c4_manifest.json"
+      ],
+      "produces": [
+        "results/glm_k24_full/mmlu.json"
+      ]
+    },
+    {
+      "name": "glm_k24_full_frozen.fit",
+      "result": "glm_k24_full_frozen",
+      "stage": "recovery and evaluation",
+      "command": [
+        "recover.py",
+        "fit",
+        "--model",
+        "glm",
+        "--k",
+        "24",
+        "--arm",
+        "full",
+        "--router",
+        "frozen"
+      ],
+      "after": [
+        "data.questions",
+        "glm.calibration"
+      ],
+      "requires": [
+        "data/c4_manifest.json"
+      ],
+      "produces": [
+        "results/glm_k24_full_frozen/mmlu.json"
+      ]
+    },
+    {
+      "name": "glm_k24_direct.fit",
+      "result": "glm_k24_direct",
+      "stage": "recovery and evaluation",
+      "command": [
+        "recover.py",
+        "fit",
+        "--model",
+        "glm",
+        "--k",
+        "24",
+        "--arm",
+        "direct"
+      ],
+      "after": [
+        "data.questions",
+        "glm.calibration"
+      ],
+      "requires": [
+        "data/c4_manifest.json"
+      ],
+      "produces": [
+        "results/glm_k24_direct/mmlu.json"
+      ]
+    },
+    {
+      "name": "glm_k24_direct_frozen.fit",
+      "result": "glm_k24_direct_frozen",
+      "stage": "recovery and evaluation",
+      "command": [
+        "recover.py",
+        "fit",
+        "--model",
+        "glm",
+        "--k",
+        "24",
+        "--arm",
+        "direct",
+        "--router",
+        "frozen"
+      ],
+      "after": [
+        "data.questions",
+        "glm.calibration"
+      ],
+      "requires": [
+        "data/c4_manifest.json"
+      ],
+      "produces": [
+        "results/glm_k24_direct_frozen/mmlu.json"
+      ]
+    },
+    {
+      "name": "glm_k24_grouped.fit",
+      "result": "glm_k24_grouped",
+      "stage": "recovery and evaluation",
+      "command": [
+        "recover.py",
+        "fit",
+        "--model",
+        "glm",
+        "--k",
+        "24",
+        "--arm",
+        "grouped"
+      ],
+      "after": [
+        "data.questions",
+        "glm.calibration"
+      ],
+      "requires": [
+        "data/c4_manifest.json"
+      ],
+      "produces": [
+        "results/glm_k24_grouped/mmlu.json"
+      ]
+    },
+    {
+      "name": "glm_k24_grouped_frozen.fit",
+      "result": "glm_k24_grouped_frozen",
+      "stage": "recovery and evaluation",
+      "command": [
+        "recover.py",
+        "fit",
+        "--model",
+        "glm",
+        "--k",
+        "24",
+        "--arm",
+        "grouped",
+        "--router",
+        "frozen"
+      ],
+      "after": [
+        "data.questions",
+        "glm.calibration"
+      ],
+      "requires": [
+        "data/c4_manifest.json"
+      ],
+      "produces": [
+        "results/glm_k24_grouped_frozen/mmlu.json"
+      ]
+    },
+    {
+      "name": "glm_k24_observable.fit",
+      "result": "glm_k24_observable",
+      "stage": "recovery and evaluation",
+      "command": [
+        "recover.py",
+        "fit",
+        "--model",
+        "glm",
+        "--k",
+        "24",
+        "--arm",
+        "observable"
+      ],
+      "after": [
+        "data.questions",
+        "glm.calibration"
+      ],
+      "requires": [
+        "data/c4_manifest.json"
+      ],
+      "produces": [
+        "results/glm_k24_observable/mmlu.json"
+      ]
+    },
+    {
+      "name": "glm_k24_observable_frozen.fit",
+      "result": "glm_k24_observable_frozen",
+      "stage": "recovery and evaluation",
+      "command": [
+        "recover.py",
+        "fit",
+        "--model",
+        "glm",
+        "--k",
+        "24",
+        "--arm",
+        "observable",
+        "--router",
+        "frozen"
+      ],
+      "after": [
+        "data.questions",
+        "glm.calibration"
+      ],
+      "requires": [
+        "data/c4_manifest.json"
+      ],
+      "produces": [
+        "results/glm_k24_observable_frozen/mmlu.json"
+      ]
+    },
+    {
+      "name": "glm_k24_classical.fit",
+      "result": "glm_k24_classical",
+      "stage": "recovery and evaluation",
+      "command": [
+        "recover.py",
+        "fit",
+        "--model",
+        "glm",
+        "--k",
+        "24",
+        "--arm",
+        "classical"
+      ],
+      "after": [
+        "data.questions",
+        "glm.calibration"
+      ],
+      "requires": [
+        "data/c4_manifest.json"
+      ],
+      "produces": [
+        "results/glm_k24_classical/mmlu.json"
+      ]
+    },
+    {
+      "name": "glm_k24_random.fit",
+      "result": "glm_k24_random",
+      "stage": "recovery and evaluation",
+      "command": [
+        "recover.py",
+        "fit",
+        "--model",
+        "glm",
+        "--k",
+        "24",
+        "--arm",
+        "random"
+      ],
+      "after": [
+        "data.questions",
+        "glm.calibration"
+      ],
+      "requires": [
+        "data/c4_manifest.json"
+      ],
+      "produces": [
+        "results/glm_k24_random/mmlu.json"
+      ]
+    },
+    {
+      "name": "moon_k24_step.fit",
+      "result": "moon_k24_step",
+      "stage": "recovery and evaluation",
+      "command": [
+        "recover.py",
+        "fit",
+        "--model",
+        "moon",
+        "--k",
+        "24",
+        "--arm",
+        "step"
+      ],
+      "after": [
+        "data.questions",
+        "moon.calibration"
+      ],
+      "requires": [
+        "data/c4_manifest.json"
+      ],
+      "produces": [
+        "results/moon_k24_step/mmlu.json"
+      ]
+    },
+    {
+      "name": "moon_k24_reap.fit",
+      "result": "moon_k24_reap",
+      "stage": "recovery and evaluation",
+      "command": [
+        "recover.py",
+        "fit",
+        "--model",
+        "moon",
+        "--k",
+        "24",
+        "--arm",
+        "reap"
+      ],
+      "after": [
+        "data.questions",
+        "moon.calibration"
+      ],
+      "requires": [
+        "data/c4_manifest.json"
+      ],
+      "produces": [
+        "results/moon_k24_reap/mmlu.json"
+      ]
+    },
+    {
+      "name": "moon_k24_man.fit",
+      "result": "moon_k24_man",
+      "stage": "recovery and evaluation",
+      "command": [
+        "recover.py",
+        "fit",
+        "--model",
+        "moon",
+        "--k",
+        "24",
+        "--arm",
+        "man"
+      ],
+      "after": [
+        "data.questions",
+        "moon.calibration"
+      ],
+      "requires": [
+        "data/c4_manifest.json"
+      ],
+      "produces": [
+        "results/moon_k24_man/mmlu.json"
+      ]
+    },
+    {
+      "name": "moon_k24_mean.fit",
+      "result": "moon_k24_mean",
+      "stage": "recovery and evaluation",
+      "command": [
+        "recover.py",
+        "fit",
+        "--model",
+        "moon",
+        "--k",
+        "24",
+        "--arm",
+        "mean"
+      ],
+      "after": [
+        "data.questions",
+        "moon.calibration"
+      ],
+      "requires": [
+        "data/c4_manifest.json"
+      ],
+      "produces": [
+        "results/moon_k24_mean/mmlu.json"
+      ]
+    },
+    {
+      "name": "moon_k24_full.fit",
+      "result": "moon_k24_full",
+      "stage": "recovery and evaluation",
+      "command": [
+        "recover.py",
+        "fit",
+        "--model",
+        "moon",
+        "--k",
+        "24",
+        "--arm",
+        "full"
+      ],
+      "after": [
+        "data.questions",
+        "moon.calibration"
+      ],
+      "requires": [
+        "data/c4_manifest.json"
+      ],
+      "produces": [
+        "results/moon_k24_full/mmlu.json"
+      ]
+    },
+    {
+      "name": "glm_k32_man.fit",
+      "result": "glm_k32_man",
+      "stage": "recovery and evaluation",
+      "command": [
+        "recover.py",
+        "fit",
+        "--model",
+        "glm",
+        "--k",
+        "32",
+        "--arm",
+        "man"
+      ],
+      "after": [
+        "data.questions",
+        "glm.calibration"
+      ],
+      "requires": [
+        "data/c4_manifest.json"
+      ],
+      "produces": [
+        "results/glm_k32_man/mmlu.json"
+      ]
+    },
+    {
+      "name": "glm_k32_reap.fit",
+      "result": "glm_k32_reap",
+      "stage": "recovery and evaluation",
+      "command": [
+        "recover.py",
+        "fit",
+        "--model",
+        "glm",
+        "--k",
+        "32",
+        "--arm",
+        "reap"
+      ],
+      "after": [
+        "data.questions",
+        "glm.calibration"
+      ],
+      "requires": [
+        "data/c4_manifest.json"
+      ],
+      "produces": [
+        "results/glm_k32_reap/mmlu.json"
+      ]
+    },
+    {
+      "name": "glm_k32_mean.fit",
+      "result": "glm_k32_mean",
+      "stage": "recovery and evaluation",
+      "command": [
+        "recover.py",
+        "fit",
+        "--model",
+        "glm",
+        "--k",
+        "32",
+        "--arm",
+        "mean"
+      ],
+      "after": [
+        "data.questions",
+        "glm.calibration"
+      ],
+      "requires": [
+        "data/c4_manifest.json"
+      ],
+      "produces": [
+        "results/glm_k32_mean/mmlu.json"
+      ]
+    },
+    {
+      "name": "glm_k32_full.fit",
+      "result": "glm_k32_full",
+      "stage": "recovery and evaluation",
+      "command": [
+        "recover.py",
+        "fit",
+        "--model",
+        "glm",
+        "--k",
+        "32",
+        "--arm",
+        "full"
+      ],
+      "after": [
+        "data.questions",
+        "glm.calibration"
+      ],
+      "requires": [
+        "data/c4_manifest.json"
+      ],
+      "produces": [
+        "results/glm_k32_full/mmlu.json"
+      ]
+    },
+    {
+      "name": "glm_k32_full_frozen.fit",
+      "result": "glm_k32_full_frozen",
+      "stage": "recovery and evaluation",
+      "command": [
+        "recover.py",
+        "fit",
+        "--model",
+        "glm",
+        "--k",
+        "32",
+        "--arm",
+        "full",
+        "--router",
+        "frozen"
+      ],
+      "after": [
+        "data.questions",
+        "glm.calibration"
+      ],
+      "requires": [
+        "data/c4_manifest.json"
+      ],
+      "produces": [
+        "results/glm_k32_full_frozen/mmlu.json"
+      ]
+    },
+    {
+      "name": "glm_k32_direct.fit",
+      "result": "glm_k32_direct",
+      "stage": "recovery and evaluation",
+      "command": [
+        "recover.py",
+        "fit",
+        "--model",
+        "glm",
+        "--k",
+        "32",
+        "--arm",
+        "direct"
+      ],
+      "after": [
+        "data.questions",
+        "glm.calibration"
+      ],
+      "requires": [
+        "data/c4_manifest.json"
+      ],
+      "produces": [
+        "results/glm_k32_direct/mmlu.json"
+      ]
+    },
+    {
+      "name": "glm_k32_direct_frozen.fit",
+      "result": "glm_k32_direct_frozen",
+      "stage": "recovery and evaluation",
+      "command": [
+        "recover.py",
+        "fit",
+        "--model",
+        "glm",
+        "--k",
+        "32",
+        "--arm",
+        "direct",
+        "--router",
+        "frozen"
+      ],
+      "after": [
+        "data.questions",
+        "glm.calibration"
+      ],
+      "requires": [
+        "data/c4_manifest.json"
+      ],
+      "produces": [
+        "results/glm_k32_direct_frozen/mmlu.json"
+      ]
+    },
+    {
+      "name": "glm_k32_grouped.fit",
+      "result": "glm_k32_grouped",
+      "stage": "recovery and evaluation",
+      "command": [
+        "recover.py",
+        "fit",
+        "--model",
+        "glm",
+        "--k",
+        "32",
+        "--arm",
+        "grouped"
+      ],
+      "after": [
+        "data.questions",
+        "glm.calibration"
+      ],
+      "requires": [
+        "data/c4_manifest.json"
+      ],
+      "produces": [
+        "results/glm_k32_grouped/mmlu.json"
+      ]
+    },
+    {
+      "name": "glm_k32_grouped_frozen.fit",
+      "result": "glm_k32_grouped_frozen",
+      "stage": "recovery and evaluation",
+      "command": [
+        "recover.py",
+        "fit",
+        "--model",
+        "glm",
+        "--k",
+        "32",
+        "--arm",
+        "grouped",
+        "--router",
+        "frozen"
+      ],
+      "after": [
+        "data.questions",
+        "glm.calibration"
+      ],
+      "requires": [
+        "data/c4_manifest.json"
+      ],
+      "produces": [
+        "results/glm_k32_grouped_frozen/mmlu.json"
+      ]
+    },
+    {
+      "name": "glm_k32_observable.fit",
+      "result": "glm_k32_observable",
+      "stage": "recovery and evaluation",
+      "command": [
+        "recover.py",
+        "fit",
+        "--model",
+        "glm",
+        "--k",
+        "32",
+        "--arm",
+        "observable"
+      ],
+      "after": [
+        "data.questions",
+        "glm.calibration"
+      ],
+      "requires": [
+        "data/c4_manifest.json"
+      ],
+      "produces": [
+        "results/glm_k32_observable/mmlu.json"
+      ]
+    },
+    {
+      "name": "glm_k32_observable_frozen.fit",
+      "result": "glm_k32_observable_frozen",
+      "stage": "recovery and evaluation",
+      "command": [
+        "recover.py",
+        "fit",
+        "--model",
+        "glm",
+        "--k",
+        "32",
+        "--arm",
+        "observable",
+        "--router",
+        "frozen"
+      ],
+      "after": [
+        "data.questions",
+        "glm.calibration"
+      ],
+      "requires": [
+        "data/c4_manifest.json"
+      ],
+      "produces": [
+        "results/glm_k32_observable_frozen/mmlu.json"
+      ]
+    },
+    {
+      "name": "glm_k32_classical.fit",
+      "result": "glm_k32_classical",
+      "stage": "recovery and evaluation",
+      "command": [
+        "recover.py",
+        "fit",
+        "--model",
+        "glm",
+        "--k",
+        "32",
+        "--arm",
+        "classical"
+      ],
+      "after": [
+        "data.questions",
+        "glm.calibration"
+      ],
+      "requires": [
+        "data/c4_manifest.json"
+      ],
+      "produces": [
+        "results/glm_k32_classical/mmlu.json"
+      ]
+    },
+    {
+      "name": "glm_k32_random.fit",
+      "result": "glm_k32_random",
+      "stage": "recovery and evaluation",
+      "command": [
+        "recover.py",
+        "fit",
+        "--model",
+        "glm",
+        "--k",
+        "32",
+        "--arm",
+        "random"
+      ],
+      "after": [
+        "data.questions",
+        "glm.calibration"
+      ],
+      "requires": [
+        "data/c4_manifest.json"
+      ],
+      "produces": [
+        "results/glm_k32_random/mmlu.json"
+      ]
+    },
+    {
+      "name": "moon_k32_step.fit",
+      "result": "moon_k32_step",
+      "stage": "recovery and evaluation",
+      "command": [
+        "recover.py",
+        "fit",
+        "--model",
+        "moon",
+        "--k",
+        "32",
+        "--arm",
+        "step"
+      ],
+      "after": [
+        "data.questions",
+        "moon.calibration"
+      ],
+      "requires": [
+        "data/c4_manifest.json"
+      ],
+      "produces": [
+        "results/moon_k32_step/mmlu.json"
+      ]
+    },
+    {
+      "name": "moon_k32_reap.fit",
+      "result": "moon_k32_reap",
+      "stage": "recovery and evaluation",
+      "command": [
+        "recover.py",
+        "fit",
+        "--model",
+        "moon",
+        "--k",
+        "32",
+        "--arm",
+        "reap"
+      ],
+      "after": [
+        "data.questions",
+        "moon.calibration"
+      ],
+      "requires": [
+        "data/c4_manifest.json"
+      ],
+      "produces": [
+        "results/moon_k32_reap/mmlu.json"
+      ]
+    },
+    {
+      "name": "moon_k32_man.fit",
+      "result": "moon_k32_man",
+      "stage": "recovery and evaluation",
+      "command": [
+        "recover.py",
+        "fit",
+        "--model",
+        "moon",
+        "--k",
+        "32",
+        "--arm",
+        "man"
+      ],
+      "after": [
+        "data.questions",
+        "moon.calibration"
+      ],
+      "requires": [
+        "data/c4_manifest.json"
+      ],
+      "produces": [
+        "results/moon_k32_man/mmlu.json"
+      ]
+    },
+    {
+      "name": "moon_k32_mean.fit",
+      "result": "moon_k32_mean",
+      "stage": "recovery and evaluation",
+      "command": [
+        "recover.py",
+        "fit",
+        "--model",
+        "moon",
+        "--k",
+        "32",
+        "--arm",
+        "mean"
+      ],
+      "after": [
+        "data.questions",
+        "moon.calibration"
+      ],
+      "requires": [
+        "data/c4_manifest.json"
+      ],
+      "produces": [
+        "results/moon_k32_mean/mmlu.json"
+      ]
+    },
+    {
+      "name": "moon_k32_full.fit",
+      "result": "moon_k32_full",
+      "stage": "recovery and evaluation",
+      "command": [
+        "recover.py",
+        "fit",
+        "--model",
+        "moon",
+        "--k",
+        "32",
+        "--arm",
+        "full"
+      ],
+      "after": [
+        "data.questions",
+        "moon.calibration"
+      ],
+      "requires": [
+        "data/c4_manifest.json"
+      ],
+      "produces": [
+        "results/moon_k32_full/mmlu.json"
+      ]
+    }
+  ],
+  "finished": true
+}
