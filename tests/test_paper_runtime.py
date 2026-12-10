@@ -5,10 +5,10 @@ from torch import nn
 import torch.nn.functional as F
 from types import SimpleNamespace
 
-from step.glm47.checkpoint import load_step_overlay, save_step_overlay
-from step.glm47.pruned_experts import StepPrunedExperts
-from step.glm47.replacement.pauli_observable import pauli_term_count
-from step.glm47.replacement.structured_quantum import StructuredBiasGenerator
+from moec.glm47.checkpoint import load_step_overlay, save_step_overlay
+from moec.glm47.pruned_experts import StepPrunedExperts
+from moec.quantum.pauli import pauli_term_count
+from moec.quantum.structured import StructuredBiasGenerator
 
 
 def test_paper_generator_uses_1788_pauli_terms_and_zero_initial_offset():

@@ -1,4 +1,4 @@
-"""STEP support for the packed-expert GLM-4.7-Flash architecture."""
+"""GLM-4.7-Flash packed-expert calibration, replacement, and evaluation."""
 
 from .collector import Glm47StepCollector, StepStatistics, critical_token_mask
 from .pruned_experts import (

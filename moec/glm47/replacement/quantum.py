@@ -12,7 +12,7 @@ from ..pruned_experts import StepPrunedExperts
 
 
 GENERATOR_MODES = {"pqc", "frozen_pqc", "fixed_classical", "classical_latent"}
-ANSATZ_OPTIONS = {"ry_rz_cz", "rx_rz_cz", "ry_rz_cnot"}
+from moec.quantum.ansatz import ANSATZ_OPTIONS
 
 
 class ZeroStateCircuit(nn.Module):

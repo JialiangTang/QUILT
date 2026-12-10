@@ -17,10 +17,9 @@ from torch.utils.checkpoint import checkpoint
 from run import REPO, ROOT, TASKS, get, group, load_model, put, read_trace, required_path, score_choices
 
 sys.path.insert(0, str(REPO))
-from step.glm47.replacement.structured_quantum import (  # noqa: E402
-    StructuredBiasGenerator, StructuredStepPrunedExperts,
-)
-from step.glm47.multiple_choice_recovery import _score_continuations  # noqa: E402
+from moec.quantum.structured import StructuredBiasGenerator  # noqa: E402
+from moec.glm47.replacement.structured_quantum import StructuredStepPrunedExperts  # noqa: E402
+from moec.glm47.multiple_choice_recovery import _score_continuations  # noqa: E402
 
 DATA = ROOT / "data"
 class FrozenRandomReadout(nn.Module):
@@ -101,12 +100,12 @@ def setup_model(model, name, keep, arm, router_update=True):
     if name == "moon" and arm in {"grouped", "observable"}:
         raise ValueError(f"{arm} is a GLM-only ablation")
     if name == "glm":
-        from glm import replace
+        from moec.glm47.paper import replace
 
         table = torch.load(DATA / "glm_calibration.pt", map_location="cpu", weights_only=True)
         layers = replace(model, table, keep, arm)
     else:
-        from moonlight import moe_layers, replace
+        from moec.moonlight.paper import moe_layers, replace
 
         table = torch.load(DATA / "moon_calibration.pt", map_location="cpu", weights_only=True)
         replace(model, table, keep, arm)
@@ -401,8 +400,8 @@ def main():
     put(dest / "progress.json", {"message": "加载权重"})
     model, tokenizer = load_model(args.model)
     if args.action == "calibrate":
-        from glm import calibrate as calibrate_glm
-        from moonlight import calibrate as calibrate_moon
+        from moec.glm47.paper import calibrate as calibrate_glm
+        from moec.moonlight.paper import calibrate as calibrate_moon
 
         def update(details, message):
             put(dest / "progress.json", {"message": message})
@@ -422,7 +421,7 @@ def main():
     if args.action != "smoke":
         if args.arm in {"full", "classical", "random", "grouped", "observable", "direct", "step", "mean"}:
             if args.model == "glm":
-                from step.glm47.checkpoint import save_step_overlay
+                from moec.glm47.checkpoint import save_step_overlay
 
                 overlay_dir = dest / "overlay"
                 if not overlay_dir.exists():

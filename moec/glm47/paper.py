@@ -4,8 +4,8 @@ from __future__ import annotations
 
 import torch
 
-from step.glm47.collector import Glm47StepCollector, discover_moe_layer_indices
-from step.glm47.pruned_experts import StepPrunedExperts, select_experts_to_keep
+from moec.glm47.collector import Glm47StepCollector, discover_moe_layer_indices
+from moec.glm47.pruned_experts import StepPrunedExperts, select_experts_to_keep
 
 
 @torch.inference_mode()

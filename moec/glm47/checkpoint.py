@@ -13,7 +13,7 @@ from safetensors.torch import load_file, save_file
 from .collector import discover_moe_layer_indices
 from .pruned_experts import StepPrunedExperts
 from .replacement.quantum import GeneratedStepPrunedExperts
-from .replacement.pauli_observable import PAULI_BASIS_VERSION
+from moec.quantum.pauli import PAULI_BASIS_VERSION
 from .replacement.structured_quantum import StructuredStepPrunedExperts
 
 

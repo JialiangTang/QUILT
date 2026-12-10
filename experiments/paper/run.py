@@ -157,8 +157,8 @@ def load_model(model_name, checkpoint=None):
     tokenizer = load_tokenizer(model_name)
     if model_name == "glm":
         sys.path.insert(0, str(REPO))
-        from step.glm47.cli import load_model as load_glm
-        from step.glm47.checkpoint import load_step_overlay
+        from moec.glm47.cli import load_model as load_glm
+        from moec.glm47.checkpoint import load_step_overlay
 
         model = load_glm(str(required_path("glm_model")), attention_backend="sdpa")
         if checkpoint:

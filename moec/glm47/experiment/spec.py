@@ -281,7 +281,7 @@ class ExperimentSpec:
                     raise ValueError("replacement.pauli_max_weight must be within num_qubits")
                 if self.replacement.get("pauli_weight_rule", "at_most") not in {"at_most", "exact"}:
                     raise ValueError("replacement.pauli_weight_rule must be 'at_most' or 'exact'")
-                from ..replacement.pauli_observable import MAX_PAULI_TERMS, pauli_term_count
+                from moec.quantum.pauli import MAX_PAULI_TERMS, pauli_term_count
 
                 terms = pauli_term_count(
                     num_qubits, weight,

@@ -10,10 +10,11 @@ For each MoE layer, the method ranks routed experts with MAN's mean output-norm 
 
 | Path | Purpose |
 | --- | --- |
-| `step/glm47/` | GLM packed-expert pruning, quantum readout, recovery, checkpoint, and evaluation modules |
+| `moec/quantum/` | Shared PQC circuits, Pauli observables, expert encoding, and grouped projection |
+| `moec/glm47/` | GLM packed-expert calibration, pruning, replacement, checkpoint, and evaluation |
+| `moec/moonlight/` | Moonlight expert calibration and replacement |
 | `experiments/paper/prepare.py` | Pinned C4, WikiText-2, PIQA, BoolQ, ARC-Challenge, and HellaSwag preparation |
 | `experiments/paper/prepare_advanced.py` | Pinned C-Eval and MMLU preparation |
-| `experiments/paper/glm.py`, `moonlight.py` | Model-specific calibration and expert replacement |
 | `experiments/paper/recover.py` | Recovery, ablations, evaluation, and static-bias export |
 | `experiments/paper/run.py`, `queue.json` | Evaluation helpers, multi-job queue, and progress report |
 | `assets/paper_method/` | Method-diagram source |
@@ -53,7 +54,7 @@ The GLM ablations use `--arm direct`, `grouped`, `observable`, `classical`, or `
 
 Each run writes task metrics, training metadata, and exported bias tables beneath `experiments/paper/results/`. GLM runs also export a compact overlay containing retained expert weights, router weights, and materialized static biases. To execute `queue.json` across visible GPUs and write a status table, run `python run.py supervise`; `python run.py report` only refreshes that table. The queue includes all listed configurations, so select a subset in `queue.json` when running a smaller experiment.
 
-To load a GLM overlay for inference or evaluation, use `step.glm47.checkpoint.load_step_overlay` after loading the base model. The `step.glm47.cli` command also accepts `--overlay-dir` for its evaluation and performance subcommands.
+To load a GLM overlay for inference or evaluation, use `moec.glm47.checkpoint.load_step_overlay` after loading the base model. The `moec.glm47.cli` command also accepts `--overlay-dir` for its evaluation and performance subcommands.
 
 ## Evaluation protocol
 
